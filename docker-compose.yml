@@ -1,0 +1,22 @@
+services:
+  backend:
+    build: ./backend
+    container_name: flask-backend
+    ports:
+      - "6001:7000"
+    networks:
+      - app-network
+
+  frontend:
+    build: ./frontend
+    container_name: node-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
