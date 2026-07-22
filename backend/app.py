@@ -7,7 +7,7 @@ def handle_data():
     data = request.get_json()
     name = data.get('name')
     email = data.get('email')
-    print(f"✅ Received: {name}, {email}")
+    print(f"Received: {name}, {email}")
     return jsonify({"message": f"Received {name} with email {email} successfully!"})
 
 if __name__ == '__main__':
