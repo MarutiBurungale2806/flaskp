@@ -20,7 +20,8 @@ app.get('/', (req, res) => {
 app.post('/submit', async (req, res) => {
   try {
     // ✅ Use backend service name + internal port
-    const response = await axios.post('http://backend:7000/api/data', req.body);
+    // const response = await axios.post('http://backend:7000/api/data', req.body);
+    const response = await axios.post('http://127.0.0.1:7000/api/data', req.body);
     res.send(`<h2>Response from Flask:</h2><p>${response.data.message}</p>`);
   } catch (error) {
     console.error('❌ Error connecting to Flask backend:', error.message);
