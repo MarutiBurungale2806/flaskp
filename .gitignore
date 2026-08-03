@@ -1,5 +1,18 @@
-node_modules
-__pycache__
-.vscode
-.env
-*.pyc
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+
+# Node
+node_modules/
+
+# Python
+venv/
+__pycache__/
+
+# Logs
+*.log
+
+# macOS
+.DS_Store
