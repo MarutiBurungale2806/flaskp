@@ -1,0 +1,35 @@
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                git branch: 'main',
+                url: 'https://github.com/MarutiBurungale2806/flaskp.git'
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                sh '''
+                cd backend
+                python3 -m venv venv
+                source venv/bin/activate
+                pip install -r requirements.txt
+                '''
+            }
+        }
+
+        stage('Restart Flask') {
+            steps {
+                sh '''
+                cd backend
+                pm2 restart flask-backend || pm2 start app.py \
+                --name flask-backend \
+                --interpreter ./venv/bin/python
+                '''
+            }
+        }
+    }
+}
